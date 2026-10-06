@@ -242,9 +242,8 @@ export function ShipmentTrackerModal({
                     <div key={idx} className="flex gap-2.5 relative">
                       {idx !== shipment.checkpoints.length - 1 && (
                         <div
-                          className={`absolute left-2.5 top-5 bottom-0 w-0.5 ${
-                            cp.completed ? "bg-emerald-400" : "bg-slate-200"
-                          }`}
+                          className={`absolute left-2.5 top-5 bottom-0 w-0.5 ${cp.completed ? "bg-emerald-400" : "bg-slate-200"
+                            }`}
                         />
                       )}
                       <div className="relative z-10 shrink-0">
@@ -259,13 +258,12 @@ export function ShipmentTrackerModal({
                       <div className="flex-1 pb-1.5">
                         <div className="flex flex-wrap items-center justify-between gap-1">
                           <p
-                            className={`text-xs sm:text-sm font-semibold ${
-                              cp.current
+                            className={`text-xs sm:text-sm font-semibold ${cp.current
                                 ? "text-orange-600 font-bold"
                                 : cp.completed
-                                ? "text-slate-900"
-                                : "text-slate-500"
-                            }`}
+                                  ? "text-slate-900"
+                                  : "text-slate-500"
+                              }`}
                           >
                             {cp.title}
                             {cp.current && (
