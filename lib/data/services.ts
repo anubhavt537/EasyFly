@@ -1,0 +1,88 @@
+import { ServiceItem } from "@/lib/types";
+
+export const SERVICES_DATA: ServiceItem[] = [
+  {
+    id: "air-freight",
+    title: "Air Freight",
+    tag: "EasyFly Cargo",
+    description: "Time-critical cargo on the next flight out. Door-to-door in as little as 24 hours.",
+    features: [
+      "Next Flight Out (NFO) priority",
+      "Consolidated deferred cargo",
+      "Temperature-controlled holds",
+      "Direct tarmac transfers",
+    ],
+    iconName: "plane",
+    href: "/services#air-freight",
+  },
+  {
+    id: "ocean-freight",
+    title: "Ocean Freight",
+    tag: "Global Vessels",
+    description: "FCL and LCL to 300+ ports with weekly sailings and flexible schedules.",
+    features: [
+      "Full Container Load (FCL)",
+      "Less than Container Load (LCL)",
+      "Reefer & oversized project cargo",
+      "Port congestion re-routing",
+    ],
+    iconName: "ship",
+    href: "/services#ocean-freight",
+  },
+  {
+    id: "road-rail",
+    title: "Road & Rail",
+    tag: "EasyFly LOGISTICS",
+    description: "Full-load and groupage across North America and Europe, tracked live.",
+    features: [
+      "Dedicated Full Truckload (FTL)",
+      "Less Than Truckload (LTL) groupage",
+      "Intermodal rail corridors",
+      "GPS telematics on every trailer",
+    ],
+    iconName: "truck",
+    href: "/services#road-rail",
+  },
+  {
+    id: "warehousing",
+    title: "Warehousing",
+    tag: "EASYFLY HUB",
+    description: "Smart fulfilment hubs: storage, pick & pack, returns and kitting.",
+    features: [
+      "Bonded & climate-controlled hubs",
+      "Automated picking & packing",
+      "Same-day dispatch cut-offs",
+      "Real-time WMS inventory sync",
+    ],
+    iconName: "warehouse",
+    href: "/services#warehousing",
+  },
+  {
+    id: "last-mile-delivery",
+    title: "Last-Mile Delivery",
+    tag: "Doorstep Dispatch",
+    description: "Same-day and scheduled drop-offs with proof of delivery in your inbox.",
+    features: [
+      "Time-window scheduled delivery",
+      "White-glove & inside delivery",
+      "Digital signature & photo POD",
+      "Zero-emissions EV delivery fleet",
+    ],
+    iconName: "package-check",
+    href: "/services#last-mile-delivery",
+  },
+  {
+    id: "customs-brokerage",
+    title: "Customs Brokerage",
+    tag: "APPROVED",
+    description: "Clearance, duties and compliance handled right, without the drama.",
+    features: [
+      "Automated tariff classification (HS Code)",
+      "Pre-arrival customs clearance",
+      "Duty deferment management",
+      "Sanctions & compliance screening",
+    ],
+    iconName: "file-check",
+    href: "/services#customs-brokerage",
+  },
+];
