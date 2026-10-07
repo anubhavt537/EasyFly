@@ -3,15 +3,17 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import { BLOG_POSTS } from "@/lib/data/blog";
+import { BLOG_POSTS, FEATURED_POST } from "@/lib/data/blog";
 import { ArrowLeft, Clock, Calendar } from "lucide-react";
 
 interface BlogPostPageProps {
   params: Promise<{ slug: string }>;
 }
 
+const ALL_POSTS = [FEATURED_POST, ...BLOG_POSTS];
+
 export async function generateStaticParams() {
-  return BLOG_POSTS.map((post) => ({
+  return ALL_POSTS.map((post) => ({
     slug: post.slug,
   }));
 }
@@ -20,7 +22,7 @@ export async function generateMetadata({
   params,
 }: BlogPostPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const post = BLOG_POSTS.find((p) => p.slug === slug);
+  const post = ALL_POSTS.find((p) => p.slug === slug);
   if (!post) return { title: "Article Not Found | EasyFly" };
 
   return {
@@ -31,7 +33,7 @@ export async function generateMetadata({
 
 export default async function BlogPostPage({ params }: BlogPostPageProps) {
   const { slug } = await params;
-  const post = BLOG_POSTS.find((p) => p.slug === slug);
+  const post = ALL_POSTS.find((p) => p.slug === slug);
 
   if (!post) {
     notFound();

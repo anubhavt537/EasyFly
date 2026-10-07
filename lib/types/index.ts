@@ -65,12 +65,17 @@ export interface BlogPost {
   id: string;
   title: string;
   category: string;
-  categoryTheme: "sky" | "cyan" | "orange";
+  categoryTheme?: string;
   readTime: string;
   date: string;
   slug: string;
   snippet?: string;
-  visualType: "air" | "cold-chain" | "customs";
+  visualType: "air" | "cold-chain" | "customs" | "ocean" | "last-mile" | "warehousing" | "ocean-air";
+  author?: {
+    name: string;
+    role?: string;
+    avatarId?: number;
+  };
 }
 
 export interface ShipmentData {
