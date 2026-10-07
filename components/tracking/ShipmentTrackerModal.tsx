@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
-import { lookupShipmentAction } from "@/app/actions/tracking";
+import { getShipmentByCode } from "@/lib/data/shipments";
 import { ShipmentData } from "@/lib/types";
 import {
   Search,
@@ -47,30 +47,40 @@ export function ShipmentTrackerModal({
     };
   }, [isOpen]);
 
-  async function handleSearch(e?: React.FormEvent) {
-    if (e) e.preventDefault();
-    if (!code.trim()) return;
-
-    setLoading(true);
-    setError(null);
-    try {
-      const result = await lookupShipmentAction(code);
-      if (result.success && result.data) {
-        setShipment(result.data);
+  // Load initial shipment when modal opens
+  useEffect(() => {
+    if (isOpen && initialCode) {
+      const result = getShipmentByCode(initialCode);
+      if (result) {
+        setShipment(result);
+        setError(null);
       } else {
-        setError(result.message || "Shipment not found.");
+        setError(`No active shipment found for "${initialCode}".`);
         setShipment(null);
       }
-    } catch {
-      setError("An unexpected error occurred while fetching shipment status.");
-    } finally {
-      setLoading(false);
     }
-  }
+  }, [isOpen, initialCode]);
 
-  // Auto-search default if no shipment yet
-  if (!shipment && !loading && !error && initialCode) {
-    handleSearch();
+  function handleSearch(searchCode?: string, e?: React.FormEvent) {
+    if (e) e.preventDefault();
+    const query = searchCode || code;
+    if (!query.trim()) return;
+
+    if (searchCode) setCode(searchCode);
+    setLoading(true);
+    setError(null);
+
+    setTimeout(() => {
+      const result = getShipmentByCode(query);
+      if (result) {
+        setShipment(result);
+        setError(null);
+      } else {
+        setError(`No active shipment found for "${query}". Try "EF-20418".`);
+        setShipment(null);
+      }
+      setLoading(false);
+    }, 250);
   }
 
   if (!isOpen || !mounted || typeof document === "undefined") return null;
@@ -113,7 +123,7 @@ export function ShipmentTrackerModal({
 
         {/* Search input bar */}
         <div className="px-5 py-3 bg-slate-50 border-b border-slate-200">
-          <form onSubmit={handleSearch} className="flex gap-2">
+          <form onSubmit={(e) => handleSearch(code, e)} className="flex gap-2">
             <div className="relative flex-1">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-400" />
               <input
@@ -140,10 +150,7 @@ export function ShipmentTrackerModal({
             <span>Quick test IDs:</span>
             <button
               type="button"
-              onClick={() => {
-                setCode("EF-20418");
-                handleSearch();
-              }}
+              onClick={() => handleSearch("EF-20418")}
               className="font-mono text-orange-600 hover:underline font-semibold"
             >
               EF-20418
@@ -151,10 +158,7 @@ export function ShipmentTrackerModal({
             <span>•</span>
             <button
               type="button"
-              onClick={() => {
-                setCode("EF-88102");
-                handleSearch();
-              }}
+              onClick={() => handleSearch("EF-88102")}
               className="font-mono text-orange-600 hover:underline font-semibold"
             >
               EF-88102
@@ -162,10 +166,7 @@ export function ShipmentTrackerModal({
             <span>•</span>
             <button
               type="button"
-              onClick={() => {
-                setCode("EF-51920");
-                handleSearch();
-              }}
+              onClick={() => handleSearch("EF-51920")}
               className="font-mono text-orange-600 hover:underline font-semibold"
             >
               EF-51920

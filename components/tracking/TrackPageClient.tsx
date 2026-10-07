@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import { lookupShipmentAction } from "@/app/actions/tracking";
+import { useState, useEffect } from "react";
+import { getShipmentByCode } from "@/lib/data/shipments";
 import { ShipmentData } from "@/lib/types";
 import {
   Search,
@@ -19,37 +19,41 @@ export function TrackPageClient() {
   const [error, setError] = useState<string | null>(null);
   const [shipment, setShipment] = useState<ShipmentData | null>(null);
 
-  async function handleSearch(e?: React.FormEvent) {
-    if (e) e.preventDefault();
-    if (!code.trim()) return;
+  // Auto-search default shipment on first load
+  useEffect(() => {
+    const defaultData = getShipmentByCode("EF-20418");
+    if (defaultData) {
+      setShipment(defaultData);
+    }
+  }, []);
 
+  function handleSearch(searchCode?: string, e?: React.FormEvent) {
+    if (e) e.preventDefault();
+    const query = searchCode || code;
+    if (!query.trim()) return;
+
+    if (searchCode) setCode(searchCode);
     setLoading(true);
     setError(null);
-    try {
-      const res = await lookupShipmentAction(code);
-      if (res.success && res.data) {
-        setShipment(res.data);
+
+    setTimeout(() => {
+      const res = getShipmentByCode(query);
+      if (res) {
+        setShipment(res);
+        setError(null);
       } else {
-        setError(res.message || "Shipment not found.");
+        setError(`Shipment "${query}" not found. Try sample ID "EF-20418".`);
         setShipment(null);
       }
-    } catch {
-      setError("An unexpected error occurred while looking up tracking code.");
-    } finally {
       setLoading(false);
-    }
-  }
-
-  // Auto-search default shipment on first load
-  if (!shipment && !loading && !error && code === "EF-20418") {
-    handleSearch();
+    }, 250);
   }
 
   return (
     <div className="space-y-8">
       {/* Search Input Box */}
       <div className="bg-white rounded-2xl p-6 sm:p-8 shadow-xl border border-slate-200">
-        <form onSubmit={handleSearch} className="flex flex-col sm:flex-row gap-3">
+        <form onSubmit={(e) => handleSearch(code, e)} className="flex flex-col sm:flex-row gap-3">
           <div className="relative flex-1">
             <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
             <input
@@ -80,10 +84,7 @@ export function TrackPageClient() {
           <span>Try sample tracking IDs:</span>
           <button
             type="button"
-            onClick={() => {
-              setCode("EF-20418");
-              handleSearch();
-            }}
+            onClick={() => handleSearch("EF-20418")}
             className="font-mono text-orange-600 hover:underline font-semibold"
           >
             EF-20418 (Rotterdam to Chicago)
@@ -91,10 +92,7 @@ export function TrackPageClient() {
           <span>•</span>
           <button
             type="button"
-            onClick={() => {
-              setCode("EF-88102");
-              handleSearch();
-            }}
+            onClick={() => handleSearch("EF-88102")}
             className="font-mono text-orange-600 hover:underline font-semibold"
           >
             EF-88102 (Shanghai to London)
