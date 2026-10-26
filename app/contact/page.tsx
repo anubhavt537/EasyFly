@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect, Suspense } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import {
@@ -28,8 +29,12 @@ import {
   HelpCircle,
 } from "lucide-react";
 import { TOP_BAR_DATA } from "@/lib/data/navigation";
+import { useAuth } from "@/lib/context/AuthContext";
 
-export default function ContactPage() {
+function ContactPageContent() {
+  const searchParams = useSearchParams();
+  const { user } = useAuth();
+
   // Contact Form State
   const [fullName, setFullName] = useState("");
   const [workEmail, setWorkEmail] = useState("");
@@ -43,6 +48,62 @@ export default function ContactPage() {
   const [agreed, setAgreed] = useState(true);
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+
+  // Sync user profile data if available
+  useEffect(() => {
+    if (user) {
+      if (!fullName) setFullName(user.name);
+      if (!workEmail) setWorkEmail(user.email);
+      if (!company && user.company) setCompany(user.company);
+      if (!phone && user.phone) setPhone(user.phone);
+    }
+  }, [user]);
+
+  // Sync parameters passed from the quote card
+  useEffect(() => {
+    const fromParam = searchParams.get("from");
+    const toParam = searchParams.get("to");
+    const serviceParam = searchParams.get("service");
+    const weightParam = searchParams.get("weight");
+
+    if (fromParam) setShippingFrom(fromParam);
+    if (toParam) setShippingTo(toParam);
+
+    if (serviceParam) {
+      const lower = serviceParam.toLowerCase();
+      if (lower.includes("air")) {
+        setService("Air Freight Priority");
+      } else if (lower.includes("ocean")) {
+        setService("Ocean Freight (FCL/LCL)");
+      } else if (lower.includes("road") || lower.includes("rail")) {
+        setService("Road & Rail Transport");
+      } else if (lower.includes("cold")) {
+        setService("Cold Chain Logistics");
+      } else if (lower.includes("warehouse")) {
+        setService("Warehousing & 3PL");
+      } else if (lower.includes("customs")) {
+        setService("Customs Clearance");
+      } else {
+        setService("Air Freight Priority");
+      }
+    }
+
+    if (fromParam || toParam || weightParam) {
+      const weightText = weightParam ? ` (Weight: ${weightParam})` : "";
+      const routeText =
+        fromParam && toParam
+          ? `for shipment from ${fromParam} to ${toParam}`
+          : fromParam
+          ? `for shipment from ${fromParam}`
+          : "";
+
+      setMessage(
+        `Hi EasyFly Team, I received an upfront quote estimate ${routeText}${weightText} via ${
+          serviceParam || "freight"
+        }. To know more further, please reach out to finalize booking details.`
+      );
+    }
+  }, [searchParams]);
 
   // FAQ State
   const [openFaq, setOpenFaq] = useState<number | null>(0);
@@ -338,7 +399,10 @@ export default function ContactPage() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
               {/* Left Column: Comprehensive Contact Form */}
               <div className="lg:col-span-7">
-                <div className="bg-white rounded-[28px] sm:rounded-[34px] shadow-[0_30px_70px_rgba(0,0,0,0.28)] border border-[#e2ecf9] p-6 sm:p-9 relative overflow-hidden">
+                <div
+                  id="contact-form"
+                  className="bg-white rounded-[28px] sm:rounded-[34px] shadow-[0_30px_70px_rgba(0,0,0,0.28)] border border-[#e2ecf9] p-6 sm:p-9 relative overflow-hidden"
+                >
                   {/* Top Orange Accent Line */}
                   <div className="absolute top-0 left-0 right-0 h-2 bg-[#ff7824]" />
 
@@ -356,6 +420,31 @@ export default function ContactPage() {
                     here.
                   </p>
 
+                  {/* Quote parameters loaded alert banner */}
+                  {(Boolean(searchParams.get("from")) || Boolean(searchParams.get("to"))) && (
+                    <div className="mb-6 p-4 rounded-2xl bg-gradient-to-r from-orange-50 via-amber-50 to-blue-50 border border-orange-200 text-xs text-[#072460] flex flex-col sm:flex-row sm:items-center justify-between gap-3 animate-in fade-in duration-300">
+                      <div className="flex items-center gap-3">
+                        <div className="w-9 h-9 rounded-xl bg-[#ff7824] text-white flex items-center justify-center shrink-0 shadow-sm shadow-orange-500/30">
+                          <Clock className="w-4 h-4" />
+                        </div>
+                        <div>
+                          <span className="font-extrabold text-[#072460] block leading-tight">
+                            Quote Inquiry Parameters Transferred
+                          </span>
+                          <span className="text-[11px] text-slate-600 mt-0.5 block">
+                            Route: <strong>{shippingFrom || searchParams.get("from")}</strong> → <strong>{shippingTo || searchParams.get("to")}</strong>
+                            {searchParams.get("service") ? ` • ${searchParams.get("service")}` : ""}
+                            {" — "}
+                            Our sales team will reach out to you within 30 mins.
+                          </span>
+                        </div>
+                      </div>
+                      <span className="self-start sm:self-auto px-2.5 py-1 rounded-lg bg-orange-100 text-[#ff7824] font-black text-[10px] uppercase tracking-wider shrink-0">
+                        30-Min SLA
+                      </span>
+                    </div>
+                  )}
+
                   {submitted ? (
                     <div className="p-8 rounded-2xl bg-[#effaf3] border border-emerald-200 text-center space-y-4 animate-in fade-in">
                       <div className="w-16 h-16 rounded-full bg-emerald-500 text-white flex items-center justify-center mx-auto shadow-lg shadow-emerald-500/30">
@@ -365,9 +454,7 @@ export default function ContactPage() {
                         Message received!
                       </h3>
                       <p className="text-sm text-[#52647c] max-w-md mx-auto">
-                        Thank you, {fullName}. Our freight operations desk will
-                        review your inquiry and respond to {workEmail} within one
-                        business hour.
+                        Thank you, {fullName}. Our sales team will reach out to you within 30 mins at {workEmail} regarding your freight inquiry.
                       </p>
                       <button
                         type="button"
@@ -379,7 +466,7 @@ export default function ContactPage() {
                           setShipmentType("");
                           setMessage("");
                         }}
-                        className="px-6 py-2.5 bg-[#072460] text-white text-xs font-bold rounded-full hover:bg-[#0a2f7c] transition-colors"
+                        className="px-6 py-2.5 bg-[#072460] text-white text-xs font-bold rounded-full hover:bg-[#0a2f7c] transition-colors cursor-pointer"
                       >
                         Send another message
                       </button>
@@ -1404,5 +1491,13 @@ export default function ContactPage() {
 
       <Footer />
     </div>
+  );
+}
+
+export default function ContactPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-white" />}>
+      <ContactPageContent />
+    </Suspense>
   );
 }

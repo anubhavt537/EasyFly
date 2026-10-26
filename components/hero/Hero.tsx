@@ -1,7 +1,7 @@
-import Link from "react";
 import { ArrowRight, Star } from "lucide-react";
 import { HeroGlobeVisual } from "@/components/hero/HeroGlobeVisual";
 import { HeaderTrackerTrigger } from "@/components/layout/HeaderTrackerTrigger";
+import { HeroQuoteTrigger } from "@/components/hero/HeroQuoteTrigger";
 
 export function Hero() {
   return (
@@ -64,13 +64,7 @@ export function Hero() {
 
             {/* CTA Buttons */}
             <div className="flex flex-wrap items-center gap-4 pt-2">
-              <a
-                href="#quote-section"
-                className="relative inline-flex items-center gap-2.5 px-8 py-3.5 btn-orange-glow font-extrabold text-sm sm:text-base group focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-400"
-              >
-                <span>Get a Free Quote</span>
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-              </a>
+              <HeroQuoteTrigger />
 
               <HeaderTrackerTrigger
                 label="Track Shipment"

@@ -14,11 +14,13 @@ export const MAIN_NAV_ITEMS: NavItem[] = [
   { label: "Industries", href: "/industries" },
   { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/contact" },
+  { label: "Dashboard", href: "/dashboard" },
 ];
 
 export const FOOTER_LINKS = {
   company: [
     { label: "About Us", href: "/about" },
+    { label: "Client Portal", href: "/dashboard" },
     { label: "Careers", href: "/about#careers" },
     { label: "Sustainability", href: "/about#sustainability" },
     { label: "Press", href: "/about#press" },

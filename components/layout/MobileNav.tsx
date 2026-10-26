@@ -3,12 +3,26 @@
 import { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
-import { Menu, X, ArrowRight, Phone, Mail, Package } from "lucide-react";
+import { useRouter } from "next/navigation";
+import {
+  Menu,
+  X,
+  ArrowRight,
+  Phone,
+  Mail,
+  Package,
+  Lock,
+  User as UserIcon,
+  LogOut,
+} from "lucide-react";
 import { MAIN_NAV_ITEMS, TOP_BAR_DATA } from "@/lib/data/navigation";
 import { ShipmentTrackerModal } from "@/components/tracking/ShipmentTrackerModal";
 import { Logo } from "@/components/ui/Logo";
+import { useAuth } from "@/lib/context/AuthContext";
 
 export function MobileNav() {
+  const router = useRouter();
+  const { user, openAuthModal, logout } = useAuth();
   const [isOpen, setIsOpen] = useState(false);
   const [trackerOpen, setTrackerOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
@@ -29,6 +43,44 @@ export function MobileNav() {
     };
   }, [isOpen]);
 
+  const handleNavClick = (href: string, e: React.MouseEvent) => {
+    if (href === "/dashboard" && !user) {
+      e.preventDefault();
+      setIsOpen(false);
+      openAuthModal(
+        "login",
+        "Please sign in or register to access the Client Dashboard.",
+        () => {
+          router.push("/dashboard");
+        }
+      );
+    } else {
+      setIsOpen(false);
+    }
+  };
+
+  const handleQuoteClick = (e: React.MouseEvent) => {
+    e.preventDefault();
+    setIsOpen(false);
+    if (!user) {
+      openAuthModal("login", "Please sign in or register to request a quote.", () => {
+        const quoteEl = document.getElementById("quote-section");
+        if (quoteEl) {
+          quoteEl.scrollIntoView({ behavior: "smooth" });
+        } else {
+          router.push("/#quote-section");
+        }
+      });
+    } else {
+      const quoteEl = document.getElementById("quote-section");
+      if (quoteEl) {
+        quoteEl.scrollIntoView({ behavior: "smooth" });
+      } else {
+        router.push("/#quote-section");
+      }
+    }
+  };
+
   const menuDrawer =
     isOpen && mounted && typeof document !== "undefined"
       ? createPortal(
@@ -41,7 +93,7 @@ export function MobileNav() {
 
             {/* Menu Container Sliding Down from Top */}
             <div
-              className="relative z-[99999] w-full bg-white shadow-2xl rounded-b-[28px] border-b border-slate-200 max-h-[85vh] overflow-y-auto animate-in slide-in-from-top duration-300 ease-out"
+              className="relative z-[99999] w-full bg-white shadow-2xl rounded-b-[28px] border-b border-slate-200 max-h-[88vh] overflow-y-auto animate-in slide-in-from-top duration-300 ease-out"
               onClick={(e) => e.stopPropagation()}
             >
               {/* Header inside Top-Down Drawer */}
@@ -58,18 +110,73 @@ export function MobileNav() {
 
               {/* Navigation Links */}
               <div className="p-5 space-y-4">
-                <nav className="flex flex-col space-y-1">
-                  {MAIN_NAV_ITEMS.map((item) => (
-                    <Link
-                      key={item.label}
-                      href={item.href}
-                      onClick={() => setIsOpen(false)}
-                      className="px-4 py-3 rounded-xl text-base font-bold text-[#072460] hover:text-[#ff7824] hover:bg-orange-50/80 transition-colors flex items-center justify-between"
+                {/* User Status Bar in Mobile Menu */}
+                {user ? (
+                  <div className="p-3.5 rounded-2xl bg-[#0a1633] text-white flex items-center justify-between">
+                    <div className="flex items-center gap-3">
+                      <div className="w-9 h-9 rounded-xl bg-orange-500 text-white flex items-center justify-center font-bold text-sm">
+                        {user.name.charAt(0)}
+                      </div>
+                      <div>
+                        <span className="text-sm font-bold block leading-tight">{user.name}</span>
+                        <span className="text-[11px] text-blue-200">{user.email}</span>
+                      </div>
+                    </div>
+                    <button
+                      onClick={() => {
+                        logout();
+                        setIsOpen(false);
+                      }}
+                      className="p-2 text-slate-300 hover:text-red-300 hover:bg-white/10 rounded-lg transition-colors"
+                      title="Log out"
                     >
-                      <span>{item.label}</span>
-                      <ArrowRight className="w-4 h-4 text-slate-400" />
-                    </Link>
-                  ))}
+                      <LogOut className="w-4 h-4" />
+                    </button>
+                  </div>
+                ) : (
+                  <div className="grid grid-cols-2 gap-2">
+                    <button
+                      onClick={() => {
+                        setIsOpen(false);
+                        openAuthModal("login", "Sign in to access your client account");
+                      }}
+                      className="py-2.5 px-3 rounded-xl border border-slate-200 text-xs font-bold text-[#0a1633] hover:bg-slate-50 transition-colors flex items-center justify-center gap-1.5"
+                    >
+                      <UserIcon className="w-3.5 h-3.5" />
+                      <span>Sign In</span>
+                    </button>
+                    <button
+                      onClick={() => {
+                        setIsOpen(false);
+                        openAuthModal("register", "Create your client shipper account");
+                      }}
+                      className="py-2.5 px-3 rounded-xl bg-[#0a1633] text-white text-xs font-bold hover:bg-[#122452] transition-colors"
+                    >
+                      Register
+                    </button>
+                  </div>
+                )}
+
+                <nav className="flex flex-col space-y-1">
+                  {MAIN_NAV_ITEMS.map((item) => {
+                    const isDashboard = item.href === "/dashboard";
+                    return (
+                      <Link
+                        key={item.label}
+                        href={item.href}
+                        onClick={(e) => handleNavClick(item.href, e)}
+                        className="px-4 py-3 rounded-xl text-base font-bold text-[#072460] hover:text-[#ff7824] hover:bg-orange-50/80 transition-colors flex items-center justify-between"
+                      >
+                        <span className="flex items-center gap-2">
+                          {item.label}
+                          {isDashboard && !user && (
+                            <Lock className="w-3.5 h-3.5 text-slate-400" />
+                          )}
+                        </span>
+                        <ArrowRight className="w-4 h-4 text-slate-400" />
+                      </Link>
+                    );
+                  })}
                 </nav>
 
                 {/* Quick Action Buttons */}
@@ -84,14 +191,15 @@ export function MobileNav() {
                     <Package className="w-4 h-4 text-[#ff7824]" />
                     <span>Track a Shipment</span>
                   </button>
-                  <Link
-                    href="/#quote-section"
-                    onClick={() => setIsOpen(false)}
-                    className="w-full flex items-center justify-center gap-2 py-3.5 px-4 btn-orange-glow font-black text-sm"
+
+                  <button
+                    type="button"
+                    onClick={handleQuoteClick}
+                    className="w-full flex items-center justify-center gap-2 py-3.5 px-4 btn-orange-glow font-black text-sm cursor-pointer"
                   >
                     <span>Get a Quote</span>
                     <ArrowRight className="w-4 h-4" />
-                  </Link>
+                  </button>
                 </div>
 
                 {/* Support Information Footer */}

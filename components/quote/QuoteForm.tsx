@@ -1,11 +1,14 @@
 "use client";
 
-import { useState } from "react";
-import { ArrowRight, CheckCircle2, AlertCircle } from "lucide-react";
+import { useState, useEffect } from "react";
+import Link from "next/link";
+import { ArrowRight, CheckCircle2, AlertCircle, Lock, UserCheck, Clock } from "lucide-react";
 import { submitQuoteAction } from "@/app/actions/quote";
 import { QuoteSubmissionResult } from "@/lib/types";
+import { useAuth } from "@/lib/context/AuthContext";
 
 export function QuoteForm() {
+  const { user, openAuthModal } = useAuth();
   const [fullName, setFullName] = useState("");
   const [workEmail, setWorkEmail] = useState("");
   const [service, setService] = useState("Air Freight");
@@ -16,6 +19,13 @@ export function QuoteForm() {
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<QuoteSubmissionResult | null>(null);
   const [clientErrors, setClientErrors] = useState<Record<string, string>>({});
+
+  useEffect(() => {
+    if (user) {
+      if (!fullName) setFullName(user.name);
+      if (!workEmail) setWorkEmail(user.email);
+    }
+  }, [user]);
 
   function validate() {
     const errors: Record<string, string> = {};
@@ -38,6 +48,15 @@ export function QuoteForm() {
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+
+    if (!user) {
+      openAuthModal(
+        "login",
+        "Please sign in or create an account to submit your quote request."
+      );
+      return;
+    }
+
     if (!validate()) return;
 
     setLoading(true);
@@ -100,11 +119,38 @@ export function QuoteForm() {
               Quote Ref: {result.quoteId}
             </div>
           )}
+
+          {/* Sales reach-out banner */}
+          <div className="mt-3 p-4 rounded-2xl bg-orange-50 border border-orange-200 text-left space-y-3">
+            <div className="flex items-start gap-3">
+              <div className="w-8 h-8 rounded-lg bg-[#ff7824] text-white flex items-center justify-center shrink-0 shadow-sm shadow-orange-500/20">
+                <Clock className="w-4 h-4" />
+              </div>
+              <div>
+                <h5 className="text-xs sm:text-sm font-bold text-[#0a1633] leading-tight">
+                  To know more further, please contact us.
+                </h5>
+                <p className="text-[11px] text-slate-600 mt-0.5">
+                  Our sales team will reach out to you within 30 mins to confirm details.
+                </p>
+              </div>
+            </div>
+            <Link
+              href={`/contact?from=${encodeURIComponent(shippingFrom)}&to=${encodeURIComponent(
+                shippingTo
+              )}&service=${encodeURIComponent(service)}#contact-form`}
+              className="w-full py-2.5 px-4 btn-orange-glow text-xs font-bold flex items-center justify-center gap-2 cursor-pointer shadow"
+            >
+              <span>Contact Sales Team</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+
           <div className="pt-2">
             <button
               type="button"
               onClick={() => setResult(null)}
-              className="text-xs font-semibold text-emerald-700 hover:underline"
+              className="text-xs font-semibold text-emerald-700 hover:underline cursor-pointer"
             >
               Submit another quote request
             </button>
@@ -112,6 +158,42 @@ export function QuoteForm() {
         </div>
       ) : (
         <form onSubmit={handleSubmit} className="space-y-4">
+          {/* Auth Notice Banner */}
+          {user ? (
+            <div className="px-3.5 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-800 flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <UserCheck className="w-4 h-4 text-emerald-600 shrink-0" />
+                <span>
+                  Signed in as <strong>{user.name}</strong> ({user.email})
+                </span>
+              </div>
+              <span className="text-[11px] font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded">
+                Verified
+              </span>
+            </div>
+          ) : (
+            <div className="px-3.5 py-2.5 rounded-xl bg-orange-50 border border-orange-200 text-xs text-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <Lock className="w-4 h-4 text-orange-500 shrink-0" />
+                <span>
+                  <strong>Client Sign-in Required:</strong> Log in or register before submitting quote.
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={() =>
+                  openAuthModal(
+                    "login",
+                    "Please sign in or create an account to submit your quote request."
+                  )
+                }
+                className="px-2.5 py-1 bg-white border border-orange-300 rounded-lg font-bold text-[11px] text-[#ff7824] hover:bg-orange-100/60 transition-colors shrink-0 cursor-pointer self-start sm:self-auto"
+              >
+                Sign In / Register
+              </button>
+            </div>
+          )}
+
           {result && !result.success && (
             <div className="p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs flex items-center gap-2">
               <AlertCircle className="w-4 h-4 shrink-0" />
