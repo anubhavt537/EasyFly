@@ -1405,10 +1405,10 @@ export default function AboutPage() {
                     </Link>
 
                     <a
-                      href="tel:+18005550142"
+                      href="tel:9354825413"
                       className="px-6 py-3 border-2 border-white hover:bg-white/10 text-white font-bold rounded-full text-xs sm:text-sm flex items-center gap-2 transition-all"
                     >
-                      <span>Call +1 (800) 555-0142</span>
+                      <span>Call 9354825413</span>
                     </a>
                   </div>
                 </div>

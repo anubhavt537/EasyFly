@@ -102,9 +102,9 @@ export function InvoiceModal({
               <p className="text-xs text-slate-500 mt-2 leading-relaxed">
                 Global Air, Ocean &amp; Multimodal Freight Forwarding
                 <br />
-                Cargo Terminal 4, Gate 12 • JFK International Airport
+                A-116, Urbtech Trade Centre, Sector 132
                 <br />
-                New York, NY 11430, United States
+                Noida, Uttar Pradesh – 201304
                 <br />
                 EIN / VAT Reg: US-94-8819204
               </p>

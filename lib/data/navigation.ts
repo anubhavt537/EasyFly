@@ -1,8 +1,10 @@
 import { NavItem } from "@/lib/types";
 
 export const TOP_BAR_DATA = {
-  supportPhone: "+1 (800) 555-0142",
-  supportEmail: "hello@easyflylogistics.com",
+  supportPhone: "9354825413",
+  supportEmail: "hello@efgexpress.com",
+  supportAddress:
+    "A-116, Urbtech Trade Centre, Sector 132, Noida, Uttar Pradesh – 201304",
   supportAvailability: "24/7 Support",
   trackActionLabel: "Track a shipment",
   trackActionHref: "#track",

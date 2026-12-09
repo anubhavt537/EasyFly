@@ -1734,11 +1734,11 @@ export default function DashboardPage() {
                     <div className="flex flex-wrap items-center gap-4 text-xs text-blue-100 pt-1">
                       <span className="flex items-center gap-1.5">
                         <Phone className="w-3.5 h-3.5 text-orange-400" />
-                        +1 (800) 555-0142 ext 402
+                        9354825413
                       </span>
                       <span className="flex items-center gap-1.5">
                         <Mail className="w-3.5 h-3.5 text-orange-400" />
-                        sarah.jenkins@easyflylogistics.com
+                        hello@efgexpress.com
                       </span>
                       <span className="flex items-center gap-1.5">
                         <Clock className="w-3.5 h-3.5 text-orange-400" />
@@ -1749,7 +1749,7 @@ export default function DashboardPage() {
 
                   <div className="flex items-center gap-3">
                     <a
-                      href="mailto:hello@easyflylogistics.com"
+                      href="mailto:hello@efgexpress.com"
                       className="px-5 py-3 bg-white text-[#0a1633] hover:bg-slate-100 rounded-xl text-xs font-extrabold transition-all text-center block shadow-md"
                     >
                       Contact Desk Direct
@@ -1903,7 +1903,7 @@ export default function DashboardPage() {
               </button>
 
               <a
-                href={`mailto:hello@easyflylogistics.com?subject=Inquiry%20${selectedInquiry.id}%20Follow-up`}
+                href={`mailto:hello@efgexpress.com?subject=Inquiry%20${selectedInquiry.id}%20Follow-up`}
                 className="px-5 py-2.5 rounded-xl btn-orange-glow text-white font-bold text-xs cursor-pointer transition-all"
               >
                 Follow up with Desk

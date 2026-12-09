@@ -144,9 +144,9 @@ export function Footer() {
               Freight news, tips and rate alerts.
             </p>
             <NewsletterForm />
-            <div className="flex items-center gap-2 text-[13.5px] text-[#9cb0cb] pt-3.5 whitespace-nowrap">
-              <MapPin className="w-4 h-4 text-[#FF7824] fill-[#FF7824] shrink-0" />
-              <span>100 Skyline Avenue, Suite 400</span>
+            <div className="flex items-start gap-2 text-[13.5px] text-[#9cb0cb] pt-3.5">
+              <MapPin className="w-4 h-4 text-[#FF7824] fill-[#FF7824] shrink-0 mt-0.5" />
+              <span>A-116, Urbtech Trade Centre, Sector 132, Noida, Uttar Pradesh – 201304</span>
             </div>
           </div>
         </div>

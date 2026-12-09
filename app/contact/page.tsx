@@ -148,9 +148,9 @@ function ContactPageContent() {
   const HUBS = [
     {
       id: "chicago",
-      name: "Chicago",
-      tag: "GLOBAL HQ",
-      address: "100 Skyline Ave, Suite 400",
+      name: "Noida",
+      tag: "HEAD OFFICE",
+      address: "A-116, Urbtech Trade Centre, Sector 132, Noida, Uttar Pradesh – 201304",
       x: 280,
       y: 330,
     },
@@ -780,12 +780,9 @@ function ContactPageContent() {
                     >
                       {TOP_BAR_DATA.supportEmail}
                     </a>
-                    <a
-                      href="mailto:quotes@easyflylogistics.com"
-                      className="text-xs sm:text-[13px] text-[#64748b] hover:underline block mt-1 font-normal"
-                    >
-                      quotes@easyflylogistics.com
-                    </a>
+                    <span className="text-xs sm:text-[13px] text-[#64748b] block mt-1 font-normal">
+                      Support &amp; sales inquiries
+                    </span>
                   </div>
                 </div>
 
@@ -799,10 +796,10 @@ function ContactPageContent() {
                       Visit our HQ
                     </span>
                     <p className="text-lg sm:text-[20px] font-black text-[#072460] leading-snug tracking-tight">
-                      100 Skyline Avenue, Suite 400
+                      A-116, Urbtech Trade Centre
                     </p>
                     <span className="text-xs sm:text-[13px] text-[#64748b] block mt-1 font-normal">
-                      Chicago, IL 60601, USA
+                      Sector 132, Noida, Uttar Pradesh – 201304
                     </span>
                   </div>
                 </div>
