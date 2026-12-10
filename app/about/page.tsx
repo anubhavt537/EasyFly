@@ -1405,10 +1405,10 @@ export default function AboutPage() {
                     </Link>
 
                     <a
-                      href="tel:9354825413"
+                      href="tel:+917291852191"
                       className="px-6 py-3 border-2 border-white hover:bg-white/10 text-white font-bold rounded-full text-xs sm:text-sm flex items-center gap-2 transition-all"
                     >
-                      <span>Call 9354825413</span>
+                      <span>Call +91- 7291852191</span>
                     </a>
                   </div>
                 </div>

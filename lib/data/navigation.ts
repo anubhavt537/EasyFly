@@ -1,10 +1,10 @@
 import { NavItem } from "@/lib/types";
 
 export const TOP_BAR_DATA = {
-  supportPhone: "9354825413",
+  supportPhone: "+91- 7291852191",
   supportEmail: "hello@efgexpress.com",
   supportAddress:
-    "A-116, Urbtech Trade Centre, Sector 132, Noida, Uttar Pradesh – 201304",
+    "Urbtech Trade Centre, Sector 132, Noida, Uttar Pradesh – 201304",
   supportAvailability: "24/7 Support",
   trackActionLabel: "Track a shipment",
   trackActionHref: "#track",

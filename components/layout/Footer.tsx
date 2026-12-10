@@ -146,7 +146,7 @@ export function Footer() {
             <NewsletterForm />
             <div className="flex items-start gap-2 text-[13.5px] text-[#9cb0cb] pt-3.5">
               <MapPin className="w-4 h-4 text-[#FF7824] fill-[#FF7824] shrink-0 mt-0.5" />
-              <span>A-116, Urbtech Trade Centre, Sector 132, Noida, Uttar Pradesh – 201304</span>
+              <span>Urbtech Trade Centre, Sector 132, Noida, Uttar Pradesh – 201304</span>
             </div>
           </div>
         </div>

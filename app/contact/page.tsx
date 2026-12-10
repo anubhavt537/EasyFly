@@ -94,12 +94,11 @@ function ContactPageContent() {
         fromParam && toParam
           ? `for shipment from ${fromParam} to ${toParam}`
           : fromParam
-          ? `for shipment from ${fromParam}`
-          : "";
+            ? `for shipment from ${fromParam}`
+            : "";
 
       setMessage(
-        `Hi EasyFly Team, I received an upfront quote estimate ${routeText}${weightText} via ${
-          serviceParam || "freight"
+        `Hi EasyFly Team, I received an upfront quote estimate ${routeText}${weightText} via ${serviceParam || "freight"
         }. To know more further, please reach out to finalize booking details.`
       );
     }
@@ -150,7 +149,7 @@ function ContactPageContent() {
       id: "chicago",
       name: "Noida",
       tag: "HEAD OFFICE",
-      address: "A-116, Urbtech Trade Centre, Sector 132, Noida, Uttar Pradesh – 201304",
+      address: "Urbtech Trade Centre, Sector 132, Noida, Uttar Pradesh – 201304",
       x: 280,
       y: 330,
     },
@@ -696,8 +695,8 @@ function ContactPageContent() {
                           aria-checked={agreed}
                           onClick={() => setAgreed(!agreed)}
                           className={`w-[22px] h-[22px] rounded-[6px] flex items-center justify-center transition-all cursor-pointer shrink-0 ${agreed
-                              ? "bg-[#ff7824] text-white shadow-sm"
-                              : "border-2 border-[#cbd5e1] bg-white hover:border-[#ff7824]/50"
+                            ? "bg-[#ff7824] text-white shadow-sm"
+                            : "border-2 border-[#cbd5e1] bg-white hover:border-[#ff7824]/50"
                             }`}
                         >
                           {agreed && <Check className="w-3.5 h-3.5 stroke-[3] text-white" />}
@@ -796,7 +795,7 @@ function ContactPageContent() {
                       Visit our HQ
                     </span>
                     <p className="text-lg sm:text-[20px] font-black text-[#072460] leading-snug tracking-tight">
-                      A-116, Urbtech Trade Centre
+                      Urbtech Trade Centre
                     </p>
                     <span className="text-xs sm:text-[13px] text-[#64748b] block mt-1 font-normal">
                       Sector 132, Noida, Uttar Pradesh – 201304
@@ -1135,8 +1134,8 @@ function ContactPageContent() {
                         key={hub.id}
                         onClick={() => setActiveHub(hub.id)}
                         className={`p-4 sm:p-4.5 rounded-[22px] border transition-all cursor-pointer flex items-center gap-4 ${isActive
-                            ? "bg-[#163878]/80 border-[#3b67b0] shadow-xl"
-                            : "bg-[#102754]/60 border-[#1f3f78]/60 hover:bg-[#14326b]/80"
+                          ? "bg-[#163878]/80 border-[#3b67b0] shadow-xl"
+                          : "bg-[#102754]/60 border-[#1f3f78]/60 hover:bg-[#14326b]/80"
                           }`}
                       >
                         {/* Circular Orange MapPin */}
@@ -1299,8 +1298,8 @@ function ContactPageContent() {
                     <div
                       key={idx}
                       className={`rounded-[22px] sm:rounded-[24px] transition-all relative overflow-hidden ${isOpen
-                          ? "bg-white border border-[#dce7f6] shadow-[0_20px_50px_rgba(7,36,98,0.12)]"
-                          : "bg-white border border-[#dce7f6] shadow-sm hover:border-[#1864f4]/40"
+                        ? "bg-white border border-[#dce7f6] shadow-[0_20px_50px_rgba(7,36,98,0.12)]"
+                        : "bg-white border border-[#dce7f6] shadow-sm hover:border-[#1864f4]/40"
                         }`}
                     >
                       {/* Vertical Left Orange Accent Bar on Active Item */}
@@ -1319,8 +1318,8 @@ function ContactPageContent() {
                         </span>
                         <div
                           className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-all ${isOpen
-                              ? "bg-[#ff7824] text-white shadow-md"
-                              : "bg-[#ebf3ff] text-[#1864f4]"
+                            ? "bg-[#ff7824] text-white shadow-md"
+                            : "bg-[#ebf3ff] text-[#1864f4]"
                             }`}
                         >
                           {isOpen ? (

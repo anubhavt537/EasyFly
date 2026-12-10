@@ -44,11 +44,10 @@ export function InvoiceModal({
         <div className="flex items-center justify-between pb-4 border-b border-slate-100">
           <div className="flex items-center gap-2">
             <span
-              className={`px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 ${
-                isPaid
-                  ? "bg-emerald-100 text-emerald-800"
-                  : "bg-amber-100 text-amber-800"
-              }`}
+              className={`px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 ${isPaid
+                ? "bg-emerald-100 text-emerald-800"
+                : "bg-amber-100 text-amber-800"
+                }`}
             >
               {isPaid ? (
                 <>
@@ -102,7 +101,7 @@ export function InvoiceModal({
               <p className="text-xs text-slate-500 mt-2 leading-relaxed">
                 Global Air, Ocean &amp; Multimodal Freight Forwarding
                 <br />
-                A-116, Urbtech Trade Centre, Sector 132
+                Urbtech Trade Centre, Sector 132
                 <br />
                 Noida, Uttar Pradesh – 201304
                 <br />

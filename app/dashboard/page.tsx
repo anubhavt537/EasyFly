@@ -1734,7 +1734,7 @@ export default function DashboardPage() {
                     <div className="flex flex-wrap items-center gap-4 text-xs text-blue-100 pt-1">
                       <span className="flex items-center gap-1.5">
                         <Phone className="w-3.5 h-3.5 text-orange-400" />
-                        9354825413
+                        +91- 7291852191
                       </span>
                       <span className="flex items-center gap-1.5">
                         <Mail className="w-3.5 h-3.5 text-orange-400" />
